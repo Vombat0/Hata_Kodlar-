@@ -4,9 +4,13 @@
   "private": true,
   "type": "module",
   "description": "Bağımsız forklift hata kodu referansı — Türkçe, statik.",
+  "engines": {
+    "node": ">=22.0.0"
+  },
   "scripts": {
     "dev": "astro dev",
     "build": "node tools/birlestir.mjs && node tools/indeks-uret.mjs && astro build && pagefind --site dist",
+    "deploy": "npm run build && wrangler deploy",
     "preview": "astro preview",
     "veri:birlestir": "node tools/birlestir.mjs",
     "veri:dogrula": "node tools/dogrula.mjs",
@@ -18,6 +22,7 @@
     "astro": "latest"
   },
   "devDependencies": {
-    "pagefind": "latest"
+    "pagefind": "latest",
+    "wrangler": "^4.169.0"
   }
 }

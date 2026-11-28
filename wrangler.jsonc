@@ -1,0 +1,23 @@
+{
+  // Statik hata kodu referans sitesi — Cloudflare Workers + Assets
+  "$schema": "node_modules/wrangler/config-schema.json",
+
+  // Worker adı (hesap içinde benzersiz olmalı)
+  "name": "asnhatakodlar",
+
+  // Çalışma zamanı uyumluluk tarihi (2026-11, mevcut Wrangler ile uyumlu)
+  "compatibility_date": "2026-11-28",
+
+  // Astro çıktısı dist/ klasöründen sunulur.
+  // 404.html dist kökünde bulunduğu için "404-page" doğru davranıştır;
+  // tek sayfa uygulaması (SPA) yönlendirmesi istemediğimizden kullanmıyoruz.
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  },
+
+  // Zone: asnforkliftservis.com.tr — alt alan adını bu Worker'a bağla
+  "routes": [
+    { "pattern": "hata.asnforkliftservis.com.tr", "custom_domain": true }
+  ]
+}
