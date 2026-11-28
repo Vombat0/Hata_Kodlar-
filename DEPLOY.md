@@ -36,11 +36,11 @@ Bağlantı sonrası açılan *Build settings* ekranında şunları girin:
 
 | Alan | Değer |
 |---|---|
-| **Production branch** | `master` |
+| **Production branch** | `main` |
 | **Build command** | `npm run build` |
 | **Build output directory** | `dist` |
 
-> ⚠️ **Branch kontrolü:** GitHub deposunda şu an **`main`** adlı branch görünüyor; yerel `master` branch'i `origin/main`'i izliyor. Panelde `master` seçeneği yoksa **`main`** seçin. Önemli olan, yayınlanacak commitleri (`afe18ff`, `7d47d4a` ve yayın ayarlarımızı içeren yeni commit) içeren branch'i seçmektir. Bu farkı ekibimiz push sırasında netleştirecek.
+> **Branch kontrolü:** GitHub'da yalnızca **`main`** branch'i vardır. Panelde **Production branch = `main`** seçin; `master` yalnızca yerel çalışma branch'idir.
 
 > **Panelde birebir karşılığı farklı olabilir:** *Build output directory* alanı bazı panellerde *Output directory* adıyla görünür. `wrangler.jsonc` dosyasında varlıklar zaten `./dist` olarak tanımlı; panelde de `dist` yazın.
 
@@ -74,9 +74,9 @@ Zone (`asnforkliftservis.com.tr`) zaten bu Cloudflare hesabında olduğu için *
 
 > **Panelde birebir karşılığı farklı olabilir:** *Domains & Routes* bazı projelerde **Triggers** sekmesi altında *Custom Domains* adıyla görünür; orada yoksa *Settings* → *Domains* bölümüne bakın.
 
-### 8) Push notu (biz yapacağız)
+### 8) Push notu (ekip için)
 
-`master` branch'inde henüz GitHub'a gönderilmemiş **2 commit** var: `afe18ff` ve `7d47d4a`. Bunlar yayın ayarları commit'iyle birlikte, **panel bağlantısı kurulduktan sonra ekibimiz tarafından push edilecek** — sizin terminalde bir şey yapmanıza gerek yok. Push tetiklenince Workers Builds otomatik olarak yeni bir build başlatır; bitmesini bekleyin.
+Bu depoda push komutu **`git push origin master:main`**'dir; panelde **production branch = `main`** seçilmelidir. Bu komut yerel `master` branch'ini GitHub'daki `main` branch'ine gönderir. Push sonrası Workers Builds otomatik olarak yeni bir build başlatır; bitmesini bekleyin.
 
 ---
 
