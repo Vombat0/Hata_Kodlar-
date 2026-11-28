@@ -2,7 +2,8 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Breadcrumb from '../../../components/Breadcrumb.astro';
 import KodTablosu from '../../../components/KodTablosu.astro';
-import { getMarka, getSeriler, sistemAdi, seriEtiket, type Seri, type Marka } from '../../../lib/veri';
+import KaynakRozet from '../../../components/KaynakRozet.astro';
+import { getMarka, getSeriler, sistemAdi, seriEtiket, kaynakAlani, type Seri, type Marka } from '../../../lib/veri';
 
 export function getStaticPaths() {
   return getSeriler().map((seri) => ({
@@ -15,6 +16,7 @@ interface Props { seri: Seri; marka?: Marka }
 const { seri, marka } = Astro.props;
 const markaAd = marka?.ad ?? seri.marka;
 const seriAd = seriEtiket(markaAd, seri.modelAdi);
+const alanAdi = kaynakAlani(seri.kaynakUrl);
 const sistemler = [...new Set(seri.kodlar.map((k) => k.sistem))].sort((a, b) =>
   sistemAdi(a).localeCompare(sistemAdi(b), 'tr'),
 );
@@ -23,15 +25,15 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
   name: `${seri.modelAdi} hata kodları`,
-  url: `https://forklifthata.com/${seri.marka}/${seri.seri}/`,
+  url: `https://hata.asnforkliftservis.com.tr/${seri.marka}/${seri.seri}/`,
   inLanguage: 'tr',
   description: `${seriAd} serisi hata kodları ve teknik açıklamalar.`,
   breadcrumb: {
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Ana Sayfa', item: 'https://forklifthata.com/' },
-      { '@type': 'ListItem', position: 2, name: markaAd, item: `https://forklifthata.com/${seri.marka}/` },
-      { '@type': 'ListItem', position: 3, name: seri.modelAdi, item: `https://forklifthata.com/${seri.marka}/${seri.seri}/` },
+      { '@type': 'ListItem', position: 1, name: 'Ana Sayfa', item: 'https://hata.asnforkliftservis.com.tr/' },
+      { '@type': 'ListItem', position: 2, name: markaAd, item: `https://hata.asnforkliftservis.com.tr/${seri.marka}/` },
+      { '@type': 'ListItem', position: 3, name: seri.modelAdi, item: `https://hata.asnforkliftservis.com.tr/${seri.marka}/${seri.seri}/` },
     ],
   },
 };
@@ -42,6 +44,7 @@ const jsonLd = {
   description={`${seriAd} serisine ait ${seri.kodlar.length} hata kodu: açıklama, şiddet ve doğrulama durumu.`}
   canonical={`/${seri.marka}/${seri.seri}/`}
   jsonLd={jsonLd}
+  noIndex={seri.kaynakTuru === 'ucuncu-taraf'}
 >
   <Breadcrumb ogeler={[
     { ad: 'Ana Sayfa', href: '/' },
@@ -54,16 +57,23 @@ const jsonLd = {
     <span class="eyek">// SERİ / {seri.seri.toUpperCase()}</span>
     <h1>{seri.modelAdi}</h1>
     <p class="muted">{seri.kodlar.length} hata kodu kayıtlı. Tabloyu kod, başlık veya sistem bazında süzebilirsiniz.</p>
+    <div style="margin-top:0.75rem"><KaynakRozet tur={seri.kaynakTuru} /></div>
 
     <div class="panel" style="margin-top:1.5rem">
       <h2>Kaynak bilgileri</h2>
       <div class="kaynak-satiri"><span>Belge</span><span class="mono">{seri.kaynakBelge}</span></div>
       <div class="kaynak-satiri"><span>Sürüm</span><span class="mono">{seri.kaynakSurum ?? '—'}</span></div>
       <div class="kaynak-satiri"><span>Belge dili</span><span>{seri.kaynakDil ?? '—'}</span></div>
-      {seri.kaynakUrl && (
+      {seri.kaynakTuru === 'oem' && seri.kaynakUrl && (
         <div class="kaynak-satiri"><span>Orijinal belge</span><a href={seri.kaynakUrl} rel="noopener noreferrer" target="_blank">Belgeyi aç ↗</a></div>
       )}
+      {seri.kaynakTuru === 'ucuncu-taraf' && alanAdi && (
+        <div class="kaynak-satiri"><span>Kaynak alan adı</span><span>{alanAdi}</span></div>
+      )}
       <div class="kaynak-satiri"><span>Sistemler</span><span>{sistemler.map((s) => sistemAdi(s)).join(', ')}</span></div>
+      {seri.kaynakTuru === 'ucuncu-taraf' && (
+        <p class="kucuk muted" style="margin-bottom:0">Kamuya açık üçüncü taraf kaynaklardan derlenmiştir, doğrulanmamıştır.</p>
+      )}
     </div>
   </section>
   </div>

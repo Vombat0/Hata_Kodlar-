@@ -1,6 +1,6 @@
 # Forklift Hata Kodu
 
-Türkçe, statik bir forklift hata kodu referansıdır. Kullanıcı bir kodu (`30-1`, `E001`, `1201`) veya arıza belirtisini arar; marka → seri → sistem gezinmesiyle detaya ulaşır. Site: https://forklifthata.com. Üreticilerle resmî bağlantısı olmayan bağımsız bir teknik bilgi kaynağıdır; yetkili servis, distribütör veya temsilci değildir.
+Türkçe, statik bir forklift hata kodu referansıdır. Kullanıcı bir kodu (`30-1`, `E001`, `1201`) veya arıza belirtisini arar; marka → seri → sistem gezinmesiyle detaya ulaşır. Site: https://hata.asnforkliftservis.com.tr. Üreticilerle resmî bağlantısı olmayan bağımsız bir teknik bilgi kaynağıdır; yetkili servis, distribütör veya temsilci değildir.
 
 ## Ne var?
 
@@ -40,7 +40,8 @@ Pagefind mutlaka `astro build` sonrasında çalışmalıdır; bu yüzden tek `np
 ## Veri düzeni
 
 - `src/data/markalar.json` — marka kimlikleri: `id`, `ad`, `grup`, `aciklama`, `not`, `renk`. `id` URL'de ve seri dosyası adının ilk parçasında kullanılır.
-- `src/data/seriler/<marka>-<seri>.json` — seri künyesi (`marka`, `seri`, `modelAdi`, `kaynakBelge`, `kaynakSurum`, `kaynakDil`, `kaynakUrl`) ve `kodlar` dizisi.
+- `src/data/seriler/<marka>-<seri>.json` — seri künyesi (`marka`, `seri`, `modelAdi`, `kaynakBelge`, `kaynakSurum`, `kaynakDil`, `kaynakUrl`, `kaynakTuru`) ve `kodlar` dizisi.
+- `kaynakTuru`: `oem` (kullanıcı arşivindeki 6 OEM PDF) veya `ucuncu-taraf` (doğrulanmamış derleme). Üçüncü taraf seri/kod sayfaları `noindex, follow` döner; sınıflandırma `tools/kaynak-turu.mjs` ile yapılır.
 - `src/data/kuretaj/` — küratörlük geçersiz kılma katmanı: `markalar.json`, `seriler/*.json`, `karantina.json`. Birleştirme sırasında otomatik üretimin önüne geçtiği için birleştirmelerle asla üzerine yazılmaz; `kuretaj-al.mjs` varsayılan olarak korumacıdır.
 - `src/data/kuretaj/karantina.json` — otomatik birleştirmeye alınmayacak seri listesi. Marka bazlı karantina kullanılmaz; aynı markanın kaliteli serileri engellenmemelidir.
 
@@ -64,7 +65,7 @@ Kayıt sözleşmesi alanları: `kod`, `kodNormal`, `aliaslar`, `sistem`, `baslik
 
 Netlify: build komutu `npm run build`, yayın dizini `dist`, Node 22 (npm 10). `netlify.toml` dosyası güvenlik başlıklarını ve CSP'yi, `_astro` için immutable önbelleği, `pagefind`, `veri`, `sw.js` ve manifest kurallarını zaten içerir; ayrıca ayar gerekmez.
 
-DNS: `forklifthata.com` için Netlify'a A (veya ALIAS/ANAME) kaydı, `www.forklifthata.com` için CNAME kaydı ekleyin. SSL ve `www` → apex yönlendirmesi Netlify domain ayarlarından yapılır. `astro.config.mjs` içindeki `site` değeri bu domaine göredir; domain değişirse canonical/OG URL'leri de güncelleyin. Pagefind, `npm run build` zincirinde `astro build` sonrasında koşar; yayın sırasında ayrı bir adım eklemeyin.
+DNS: `hata.asnforkliftservis.com.tr` alt domainini Cloudflare üzerinden Netlify sitesine CNAME ile bağlayın; SSL ve yönlendirme Cloudflare/Netlify ayarlarından yapılır. `astro.config.mjs` içindeki `site` değeri bu domaine göredir; domain değişirse canonical/OG URL'leri de güncelleyin. Pagefind, `npm run build` zincirinde `astro build` sonrasında koşar; yayın sırasında ayrı bir adım eklemeyin.
 
 ## Yasal
 

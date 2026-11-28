@@ -15,15 +15,19 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
   name: 'Forklift Hata Kodu',
-  url: 'https://forklifthata.com',
+  url: 'https://hata.asnforkliftservis.com.tr',
   inLanguage: 'tr',
   description: 'Türkçe forklift hata kodu referansı: marka, seri ve sistem bazlı arıza kodu açıklamaları.',
-  publisher: { '@type': 'Organization', name: 'Forklift Hata Kodu' },
+  publisher: {
+    '@type': 'Organization',
+    name: 'Forklift Hata Kodu',
+    sameAs: ['https://asnforkliftservis.com.tr'],
+  },
   potentialAction: {
     '@type': 'SearchAction',
     target: {
       '@type': 'EntryPoint',
-      urlTemplate: 'https://forklifthata.com/arama/?q={search_term_string}',
+      urlTemplate: 'https://hata.asnforkliftservis.com.tr/arama/?q={search_term_string}',
     },
     'query-input': 'required name=search_term_string',
   },

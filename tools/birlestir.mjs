@@ -15,6 +15,7 @@ import { readFile, readdir, mkdir, writeFile, rm } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { join, dirname, basename, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { kaynakTuru } from './kaynak-turu.mjs';
 
 const ARAC_KLASORU = dirname(fileURLToPath(import.meta.url));
 const KOK = join(ARAC_KLASORU, '..');
@@ -836,6 +837,7 @@ for (const seri of gecerliSeriler) {
     kaynakSurum: seri.kaynakSurum,
     kaynakDil: seri.kaynakDil,
     kaynakUrl: seri.kaynakUrl,
+    kaynakTuru: kaynakTuru(seri),
     kodlar: seri.kodlar,
   };
   await writeFile(join(SERI_KLASORU, dosyaAdi), JSON.stringify(cikti, null, 2) + '\n', 'utf8');

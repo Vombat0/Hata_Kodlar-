@@ -225,6 +225,7 @@ main { padding-bottom: 4rem; }
   font-weight: 800;
 }
 .marka-alt { color: var(--muted); font-weight: 500; font-size: 0.8rem; }
+.marka-asn { color: var(--muted); font-size: 0.78rem; white-space: nowrap; }
 
 .ana-nav {
   display: flex;
@@ -510,6 +511,8 @@ main { padding-bottom: 4rem; }
 .rozet-kisitlayici { color: var(--sev-kisitlayici-text); background: color-mix(in srgb, var(--sev-kisitlayici) 13%, transparent); }
 .rozet-uyari { color: var(--sev-uyari-text); background: color-mix(in srgb, var(--sev-uyari) 13%, transparent); }
 .rozet-bilgi { color: var(--sev-bilgi-text); background: color-mix(in srgb, var(--sev-bilgi) 15%, transparent); }
+.rozet-oem { color: var(--durum-dogrulandi); background: color-mix(in srgb, var(--durum-dogrulandi) 13%, transparent); }
+.rozet-ucuncu-taraf { color: var(--muted); background: color-mix(in srgb, var(--muted) 10%, transparent); }
 
 .durum-rozet {
   display: inline-flex;
@@ -685,6 +688,7 @@ select, .filtre-cubugu select {
   .site-header .sarmal { gap: 0.4rem; }
   /* Dar ekranda marka yazisi yerine yalnizca FH isareti kalir; menuye yer acilir. */
   .marka > span:not(.marka-isaret) { display: none; }
+  .marka-asn { display: none; }
   .ana-nav { gap: 0; }
   .ana-nav a { padding: 8px 10px; font-size: 0.82rem; }
   .ana-nav a:first-child { display: none; }

@@ -28,7 +28,18 @@ export interface Seri {
   kaynakSurum?: string;
   kaynakDil?: string;
   kaynakUrl?: string;
+  kaynakTuru: 'oem' | 'ucuncu-taraf';
   kodlar: Kod[];
+}
+
+/** Kaynak alan adını bağlantı olmadan göstermek için. */
+export function kaynakAlani(url?: string): string {
+  if (!url) return '';
+  try {
+    return new URL(url).hostname.replace(/^www\./, '');
+  } catch {
+    return '';
+  }
 }
 
 export interface Marka {

@@ -1,0 +1,12 @@
+---
+interface Props { tur: 'oem' | 'ucuncu-taraf'; }
+const { tur } = Astro.props;
+const oem = tur === 'oem';
+---
+
+<span
+  class={`rozet ${oem ? 'rozet-oem' : 'rozet-ucuncu-taraf'}`}
+  title={oem ? 'Kullanıcının OEM arşivinden gelen belge' : 'Kamuya açık üçüncü taraf kaynaklardan derleme'}
+>
+  {oem ? 'Doğrulanmış kaynak' : 'Bağımsız derleme'}
+</span>

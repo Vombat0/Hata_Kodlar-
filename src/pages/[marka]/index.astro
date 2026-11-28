@@ -22,14 +22,14 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
   name: `${marka.ad} hata kodları`,
-  url: `https://forklifthata.com/${marka.id}/`,
+  url: `https://hata.asnforkliftservis.com.tr/${marka.id}/`,
   inLanguage: 'tr',
   description: marka.aciklama,
   breadcrumb: {
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Ana Sayfa', item: 'https://forklifthata.com/' },
-      { '@type': 'ListItem', position: 2, name: marka.ad, item: `https://forklifthata.com/${marka.id}/` },
+      { '@type': 'ListItem', position: 1, name: 'Ana Sayfa', item: 'https://hata.asnforkliftservis.com.tr/' },
+      { '@type': 'ListItem', position: 2, name: marka.ad, item: `https://hata.asnforkliftservis.com.tr/${marka.id}/` },
     ],
   },
 };

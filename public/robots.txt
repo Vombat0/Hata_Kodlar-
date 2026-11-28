@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://forklifthata.com/sitemap-index.xml
+Sitemap: https://hata.asnforkliftservis.com.tr/sitemap-index.xml

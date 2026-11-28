@@ -21,7 +21,7 @@ const {
   noIndex = false,
 } = Astro.props;
 
-const SITE = 'https://forklifthata.com';
+const SITE = 'https://hata.asnforkliftservis.com.tr';
 const yol = Astro.url.pathname.replace(/\/{2,}/g, '/');
 const tamBaslik = title.includes('Forklift Hata Kodu') ? title : `${title} | Forklift Hata Kodu`;
 const kanonikURL = canonical ? new URL(canonical, SITE).href : new URL(yol, SITE).href;
@@ -48,7 +48,7 @@ const jsonLdDizisi = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 
     <title>{tamBaslik}</title>
     <meta name="description" content={description} />
-    <meta name="robots" content={noIndex ? 'noindex, nofollow' : 'index, follow'} />
+    <meta name="robots" content={noIndex ? 'noindex, follow' : 'index, follow'} />
     <link rel="canonical" href={kanonikURL} />
 
     <meta property="og:type" content={ogType} />
