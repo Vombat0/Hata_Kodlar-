@@ -1,0 +1,187 @@
+{
+  "anaSite": "https://asnforkliftservis.com.tr",
+  "varsayilanHedef": "/mobil-forklift-servisi",
+  "hedefler": {
+    "/mobil-forklift-servisi": "Mobil Forklift Servisi",
+    "/periyodik-bakim": "Periyodik Bakım",
+    "/motor-sanziman-revizyonu": "Motor ve Şanzıman Revizyonu",
+    "/hidrolik-sistem-onarimi": "Hidrolik Sistem Onarımı",
+    "/aku-ve-elektronik-sistemler": "Akü ve Elektronik Sistem Onarımı",
+    "/yedek-parca": "Yedek Parça ve Dolgu Lastik"
+  },
+  "sistemAgirligi": 5,
+  "sistemEslesmesi": {
+    "hidrolik": "/hidrolik-sistem-onarimi",
+    "atisman": "/hidrolik-sistem-onarimi",
+    "batarya": "/aku-ve-elektronik-sistemler",
+    "elektrik": "/aku-ve-elektronik-sistemler",
+    "iletisim": "/aku-ve-elektronik-sistemler",
+    "gosterge": "/aku-ve-elektronik-sistemler",
+    "yuruyus": "/aku-ve-elektronik-sistemler",
+    "motor": "/motor-sanziman-revizyonu",
+    "sanziman": "/motor-sanziman-revizyonu"
+  },
+  "kurallar": [
+    {
+      "hedef": "/aku-ve-elektronik-sistemler",
+      "agirlik": 10,
+      "anahtarlar": [
+        "motor surucu",
+        "surucu karti",
+        "kontrol karti",
+        "elektronik kart",
+        "sarj cihazi",
+        "cekis motoru",
+        "surus motoru",
+        "yuruyus motoru",
+        "akim sensoru",
+        "bms",
+        "soc",
+        "encoder",
+        "inverter",
+        "regeneratif"
+      ]
+    },
+    {
+      "hedef": "/motor-sanziman-revizyonu",
+      "agirlik": 10,
+      "anahtarlar": [
+        "tork konvertoru",
+        "yag basinci",
+        "sogutma suyu",
+        "motor yagi",
+        "dizel motor",
+        "diesel engine",
+        "egzoz",
+        "turbo",
+        "transmission"
+      ]
+    },
+    {
+      "hedef": "/hidrolik-sistem-onarimi",
+      "agirlik": 10,
+      "anahtarlar": [
+        "hidrolik pompa",
+        "hidrolik direksiyon",
+        "hidrolik silindir",
+        "kaldirma silindiri",
+        "tilt silindiri",
+        "valf blogu",
+        "hydraulic pump",
+        "lift cylinder"
+      ]
+    },
+    {
+      "hedef": "/periyodik-bakim",
+      "agirlik": 10,
+      "anahtarlar": [
+        "periyodik bakim",
+        "bakim araligi",
+        "service interval",
+        "filtre degisimi",
+        "calisma saati"
+      ]
+    },
+    {
+      "hedef": "/yedek-parca",
+      "agirlik": 10,
+      "anahtarlar": [
+        "yedek parca",
+        "dolgu lastik",
+        "lastik acisi",
+        "zincir germe"
+      ]
+    },
+    {
+      "hedef": "/aku-ve-elektronik-sistemler",
+      "agirlik": 6,
+      "anahtarlar": [
+        "aku",
+        "batarya",
+        "battery",
+        "charge",
+        "sarj",
+        "sensor",
+        "controller",
+        "kontrolcu",
+        "elektronik"
+      ]
+    },
+    {
+      "hedef": "/hidrolik-sistem-onarimi",
+      "agirlik": 6,
+      "anahtarlar": [
+        "hidrolik",
+        "hydraulic",
+        "kaldirma",
+        "indirme",
+        "mast",
+        "tilt",
+        "lift",
+        "pompa",
+        "valf",
+        "silindir",
+        "basinc",
+        "pressure"
+      ]
+    },
+    {
+      "hedef": "/motor-sanziman-revizyonu",
+      "agirlik": 6,
+      "anahtarlar": [
+        "motor",
+        "engine",
+        "dizel",
+        "diesel",
+        "coolant",
+        "sogutma",
+        "yag",
+        "oil",
+        "gear",
+        "tork",
+        "sanziman"
+      ]
+    },
+    {
+      "hedef": "/periyodik-bakim",
+      "agirlik": 6,
+      "anahtarlar": [
+        "bakim",
+        "maintenance",
+        "filtre",
+        "filter",
+        "saat",
+        "periyodik"
+      ]
+    },
+    {
+      "hedef": "/yedek-parca",
+      "agirlik": 6,
+      "anahtarlar": [
+        "lastik",
+        "tire",
+        "tyre",
+        "teker",
+        "catal",
+        "fork",
+        "zincir",
+        "chain",
+        "parca"
+      ]
+    },
+    {
+      "hedef": "/aku-ve-elektronik-sistemler",
+      "agirlik": 2,
+      "anahtarlar": [
+        "kart",
+        "devre",
+        "gerilim",
+        "akim",
+        "besleme",
+        "sargi",
+        "faz",
+        "konnektor"
+      ]
+    }
+  ]
+}

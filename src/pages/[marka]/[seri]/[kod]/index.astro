@@ -5,6 +5,7 @@ import SiddetRozet from '../../../../components/SiddetRozet.astro';
 import DurumRozet from '../../../../components/DurumRozet.astro';
 import KaynakRozet from '../../../../components/KaynakRozet.astro';
 import { getMarka, getSeriler, getKod, sistemAdi, seriEtiket, kaynakAlani, SIDDETLER, DURUMLAR, kodYolu, kodAdresi, type Kod, type Seri, type Marka } from '../../../../lib/veri';
+import { hizmetHedefi } from '../../../../lib/hizmet-eslestirme';
 
 export function getStaticPaths() {
   const yollar: { params: { marka: string; seri: string; kod: string }; props: { kod: Kod; seri: Seri; marka?: Marka } }[] = [];
@@ -39,6 +40,7 @@ const waMetin = `Forklift hata kodu desteği: ${seriAd} — kod ${kod.kod} (${ko
 const waURL = `https://wa.me/905339540425?text=${encodeURIComponent(waMetin)}`;
 const arizaURL = `https://asnforkliftservis.com.tr/?hata=${encodeURIComponent(kod.kod)}&marka=${encodeURIComponent(seri.marka)}&seri=${encodeURIComponent(seri.seri)}#teklif-formu`;
 const alanAdi = kaynakAlani(seri.kaynakUrl);
+const hizmet = hizmetHedefi(kod, seri);
 const geriBildirimMetin = `Geri bildirim — ${seriAd} / ${kod.kod}: `;
 
 const aciklamaKisa = `${kod.baslik}. ${kod.aciklama}`;
@@ -237,7 +239,10 @@ const jsonLd = [breadcrumbLd, definedTermLd, faqLd];
           <a class="dugme dugme-wa" style="width:100%" href={waURL} rel="noopener noreferrer" target="_blank">
             WhatsApp'tan yaz
           </a>
-          <p class="kucuk muted" style="margin-top:0.85rem;margin-bottom:0">
+          <p class="kucuk muted" style="margin-top:0.85rem;margin-bottom:0.5rem">
+            Bu arıza türünde hizmet sayfamız: <a href={hizmet.adres} target="_blank" rel="noopener">{hizmet.baslik}</a>
+          </p>
+          <p class="kucuk muted" style="margin-top:0;margin-bottom:0">
             ASN Özel Forklift Servis — İzmir Işıkkent merkezli, 81 ile 7/24 mobil servis.
           </p>
         </div>
